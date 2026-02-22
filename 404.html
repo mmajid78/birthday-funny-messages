@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stylish-styles.css">
+    <style>
+        /* Extra 404-specific styles for centering */
+        .not-found-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .not-found-title {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #ff4c4c;
+            margin-bottom: 1rem;
+        }
+        .not-found-message {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .home-link {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: linear-gradient(90deg, #ffb347, #ffcc33);
+            color: #222;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transition: background 0.3s, color 0.3s;
+        }
+        .home-link:hover {
+            background: linear-gradient(90deg, #ffcc33, #ffb347);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="not-found-container">
+        <div class="not-found-title">404</div>
+        <div class="not-found-message">Oops! The page you're looking for doesn't exist.</div>
+        <a href="index.html" class="home-link">Back to Home</a>
+    </div>
+</body>
+</html>
