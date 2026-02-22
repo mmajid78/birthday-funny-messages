@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="party">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Funny Birthday Card Message Generator | USA & Canada | Birthday Card Laugh Lab</title>
+    <meta
+      name="description"
+      content="Create funny birthday card messages instantly with name, age, hobby, tone, and occasion options. Designed for users in the USA and Canada with fast copy, export, and sharing workflows."
+    />
+    <meta
+      name="keywords"
+      content="birthday card message generator, funny birthday wishes, USA birthday card ideas, Canada birthday card ideas, anniversary message generator, graduation card message"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="geo.region" content="US-CA" />
+    <meta name="geo.placename" content="United States, Canada" />
+
+    <link rel="canonical" href="/" />
+    <link rel="alternate" hreflang="en-us" href="/" />
+    <link rel="alternate" hreflang="en-ca" href="/" />
+    <link rel="alternate" hreflang="fr-ca" href="/" />
+    <link rel="alternate" hreflang="es-us" href="/" />
+    <link rel="alternate" hreflang="es-ca" href="/" />
+    <link rel="alternate" hreflang="ar" href="/" />
+    <link rel="alternate" hreflang="hi" href="/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Funny Birthday Card Message Generator for USA & Canada" />
+    <meta
+      property="og:description"
+      content="Generate witty birthday, anniversary, and graduation card messages with custom tone and creativity settings."
+    />
+    <meta property="og:url" content="/" />
+    <meta property="og:site_name" content="Birthday Card Laugh Lab" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Birthday Card Laugh Lab - Funny Card Message Generator" />
+    <meta
+      name="twitter:description"
+      content="Create customizable, funny card messages for birthdays and celebrations in seconds."
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Birthday Card Laugh Lab",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "description": "A web app to generate funny birthday, anniversary, and graduation card messages based on name, age, hobby, tone, and creativity.",
+        "inLanguage": ["en-US", "en-CA", "fr-CA", "es-US", "es-CA", "ar", "hi"],
+        "areaServed": [
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "Canada" }
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>🎉 Birthday Card Laugh Lab 🎂</h1>
+      <p data-i18n="headerSubtitle">
+        Pick an occasion, tone, and creativity level, then reorder cards and celebrate with optional confetti.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="controls">
+        <h2 data-i18n="cardDetails">Card Details</h2>
+        <form id="card-form">
+          <label for="language" data-i18n="language">Language</label>
+          <select id="language" name="language">
+            <option value="en" selected>English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <label for="name" data-i18n="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            list="recent-names"
+            placeholder="Jamie"
+            data-i18n-placeholder="namePlaceholder"
+            required
+          />
+          <datalist id="recent-names"></datalist>
+
+          <label for="age" data-i18n="age">Age</label>
+          <input id="age" name="age" type="number" min="1" placeholder="32" required />
+
+          <label for="hobby" data-i18n="hobby">Hobby</label>
+          <input
+            id="hobby"
+            name="hobby"
+            type="text"
+            placeholder="baking giant cookies"
+            data-i18n-placeholder="hobbyPlaceholder"
+            required
+          />
+
+          <label for="occasion" data-i18n="occasion">Occasion</label>
+          <select id="occasion" name="occasion">
+            <option value="birthday" selected>Birthday 🎂</option>
+            <option value="anniversary">Anniversary 💞</option>
+            <option value="graduation">Graduation 🎓</option>
+          </select>
+
+          <label for="tone" data-i18n="messageTone">Message Tone</label>
+          <select id="tone" name="tone">
+            <option value="funny" selected>Funny 😄</option>
+            <option value="sweet">Sweet 💝</option>
+            <option value="formal">Formal ✨</option>
+            <option value="roast">Roast 🔥</option>
+          </select>
+
+          <label for="creativity"><span data-i18n="creativity">Creativity</span> <span id="creativity-label">Safe</span></label>
+          <input id="creativity" name="creativity" type="range" min="0" max="100" step="1" value="30" />
+
+          <label for="theme" data-i18n="theme">Theme</label>
+          <select id="theme" name="theme">
+            <option value="party" selected>Party Pop 🎊</option>
+            <option value="pastel">Pastel Dream 🍬</option>
+            <option value="dark">Night Sparkle 🌙</option>
+          </select>
+
+          <div class="theme-chips" role="radiogroup" aria-label="Theme preview chips">
+            <button type="button" class="theme-chip" data-theme="party" aria-pressed="true">🎊 Party</button>
+            <button type="button" class="theme-chip" data-theme="pastel" aria-pressed="false">🍬 Pastel</button>
+            <button type="button" class="theme-chip" data-theme="dark" aria-pressed="false">🌙 Dark</button>
+          </div>
+
+          <label class="toggle-row" for="confetti-toggle">
+            <input id="confetti-toggle" type="checkbox" checked />
+            <span data-i18n="confettiToggle">Celebrate with confetti</span>
+          </label>
+
+          <button type="submit" data-i18n="generateCard">Generate Card ✨</button>
+        </form>
+      </section>
+
+      <section class="cards-panel" aria-live="polite">
+        <div class="cards-heading">
+          <h2 data-i18n="insideCard">Inside the Card</h2>
+          <span class="hint" data-i18n="hint">Drag ↕ • Copy • Pin • Regenerate • Export PNG • Backup JSON</span>
+        </div>
+
+        <div class="cards-toolbar">
+          <label class="search-wrap" for="search-name">
+            <span data-i18n="searchByName">Search by name</span>
+            <input id="search-name" type="search" placeholder="Type a name..." data-i18n-placeholder="searchPlaceholder" />
+          </label>
+          <button id="clear-all" class="danger-btn" type="button" data-i18n="clearAll">Clear all cards</button>
+        </div>
+
+        <div class="history-tools">
+          <button id="export-history" type="button" class="tool-btn" data-i18n="exportJson">Export History JSON</button>
+          <button id="import-history" type="button" class="tool-btn" data-i18n="importJson">Import History JSON</button>
+          <input id="history-file" type="file" accept="application/json" hidden />
+        </div>
+
+        <p id="search-empty" class="search-empty" hidden></p>
+
+        <div id="cards">
+          <p class="empty-state" data-i18n="emptyState">No cards yet. Your first masterpiece appears here.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="seo-content" aria-label="Birthday card message ideas for USA and Canada">
+      <h2 data-i18n="seoTitle">Funny Card Message Ideas for USA &amp; Canada</h2>
+      <p data-i18n="seoP1">
+        Birthday Card Laugh Lab helps families, teachers, and friends across the United States and Canada create
+        personalized card messages in seconds.
+      </p>
+      <ul>
+        <li data-i18n="seoL1">Generate messages for birthdays, anniversaries, and graduations.</li>
+        <li data-i18n="seoL2">Choose humorous or sweet tone for different audiences.</li>
+        <li data-i18n="seoL3">Copy, export, and organize multiple card drafts quickly.</li>
+      </ul>
+    </section>
+
+    <div id="confetti-layer" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="sr-announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
