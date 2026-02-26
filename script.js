@@ -25,9 +25,13 @@ const NAMES_KEY = "birthday-laugh-lab-recent-names";
 const LANGUAGE_KEY = "birthday-laugh-lab-language";
 const EXPORT_AVAILABLE = typeof window.html2canvas === "function";
 
+// 👇 YOUR GEMINI API KEY
+const GEMINI_API_KEY = "AIzaSyAxQQOjDE60KmGNFDjYKrUGLr0QSomukOQ";
+
 let dragCard = null;
 let currentLanguage = "en";
 
+// ---------- I18N OBJECT (unchanged) ----------
 const I18N = {
   en: {
     headerSubtitle:
@@ -387,6 +391,7 @@ const I18N = {
   }
 };
 
+// ---------- UTILITY FUNCTIONS ----------
 function t(key, ...args) {
   const dict = I18N[currentLanguage] || I18N.en;
   const value = dict[key];
@@ -466,6 +471,7 @@ function updateCreativityLabel() {
   creativityLabel.textContent = describeCreativityLevel(Number(creativityRange.value));
 }
 
+// ---------- MESSAGE TEMPLATES (original) ----------
 const MESSAGE_TEMPLATES = {
   en: {
     birthday: {
@@ -725,7 +731,8 @@ const MESSAGE_TEMPLATES = {
   }
 };
 
-function buildMessage(name, age, hobby, tone, occasion, creativity) {
+// ---------- TEMPLATE FALLBACK (original logic) ----------
+function getTemplateMessage(name, age, hobby, tone, occasion, creativity) {
   const ordinal = ordinalAge(age);
 
   if (currentLanguage === "es") {
@@ -758,6 +765,70 @@ function buildMessage(name, age, hobby, tone, occasion, creativity) {
   return picked;
 }
 
+// ---------- NEW AI-POWERED MESSAGE GENERATOR ----------
+async function buildMessage(name, age, hobby, tone, occasion, creativity) {
+  const ordinal = ordinalAge(age);
+
+  const toneDescription = {
+    funny: "humorous and lighthearted",
+    sweet: "heartfelt and warm",
+    formal: "polite and respectful",
+    roast: "playfully teasing but not mean"
+  }[tone] || "funny";
+
+  const prompt = `Write a short birthday card message for ${name} who is turning ${age} (${ordinal} birthday). 
+They love ${hobby}. 
+The tone should be ${toneDescription}.
+The occasion is ${occasion}.
+Creativity level: ${creativity >= 70 ? 'very creative and wild' : creativity >= 40 ? 'balanced' : 'safe and traditional'}.
+Write the message in ${currentLanguage === 'en' ? 'English' : 
+                    currentLanguage === 'fr' ? 'French' : 
+                    currentLanguage === 'es' ? 'Spanish' : 
+                    currentLanguage === 'ar' ? 'Arabic' : 'Hindi'}.
+Keep it to 1-2 sentences. Do not include a salutation like "Dear" – just the message body.`;
+
+  const API_KEY = GEMINI_API_KEY; // defined at top
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+  const requestBody = {
+    contents: [{
+      parts: [{ text: prompt }]
+    }],
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 100,
+    }
+  };
+
+  try {
+    console.log("Sending request to Gemini...");
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(requestBody)
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Gemini API error:", response.status, errorText);
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log("Gemini response:", data);
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (text && text.trim()) {
+      return text.trim();
+    } else {
+      throw new Error("Empty response from Gemini");
+    }
+  } catch (error) {
+    console.warn("Gemini failed, using template fallback:", error);
+    return getTemplateMessage(name, age, hobby, tone, occasion, creativity);
+  }
+}
+
+// ---------- CARD MANAGEMENT FUNCTIONS ----------
 function getSavedCards() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -963,7 +1034,7 @@ function updateCardLocalizedUI() {
   });
 }
 
-function regenerateCardMessage(card) {
+async function regenerateCardMessage(card) {
   const name = card.dataset.name;
   const age = Number(card.dataset.age);
   const hobby = card.dataset.hobby;
@@ -974,7 +1045,10 @@ function regenerateCardMessage(card) {
   const messageNode = card.querySelector(".copy-text");
   if (!messageNode) return;
 
-  messageNode.textContent = buildMessage(name, age, hobby, tone, occasion, creativity);
+  const originalText = messageNode.textContent;
+  messageNode.textContent = "✨ Generating...";
+  const newMessage = await buildMessage(name, age, hobby, tone, occasion, creativity);
+  messageNode.textContent = newMessage;
   saveCards();
   showToast(t("regenerated"));
   announce(t("announceRegenerated", name));
@@ -1182,7 +1256,8 @@ function loadSavedCards() {
   });
 }
 
-form.addEventListener("submit", (event) => {
+// ---------- EVENT LISTENERS ----------
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const formData = new FormData(form);
@@ -1193,17 +1268,27 @@ form.addEventListener("submit", (event) => {
   const occasion = String(formData.get("occasion") || "birthday");
   const creativity = Number(formData.get("creativity") || 30);
 
+  // Show temporary card
+  const tempId = crypto.randomUUID();
   renderCard({
-    id: crypto.randomUUID(),
+    id: tempId,
     name,
     age,
     hobby,
     tone,
     occasion,
     creativity,
-    message: buildMessage(name, age, hobby, tone, occasion, creativity),
+    message: "✨ Generating...",
     pinned: false
   });
+
+  const message = await buildMessage(name, age, hobby, tone, occasion, creativity);
+
+  // Replace temporary card with real message
+  const tempCard = document.querySelector(`.card[data-id="${tempId}"]`);
+  if (tempCard) {
+    tempCard.querySelector(".copy-text").textContent = message;
+  }
 
   maybeCelebrate();
   updateRecentNames(name);
@@ -1213,7 +1298,7 @@ form.addEventListener("submit", (event) => {
   occasionSelect.value = "birthday";
   toneSelect.value = "funny";
   creativityRange.value = "30";
-  confettiToggle.checked = true;
+  // Do NOT force confettiToggle.checked = true – preserve user preference
   themeSelect.value = document.documentElement.getAttribute("data-theme") || "party";
   updateCreativityLabel();
   document.getElementById("name").focus();
